@@ -259,7 +259,7 @@ public class ContactRecyclerAdapter extends RecyclerView.Adapter<ContactRecycler
                             .setPositiveButton("Yes", new DialogInterface.OnClickListener() {
                                 @Override
                                 public void onClick(DialogInterface dialog, int which) {
-                                    databaseHelper = new DatabaseHelper(context);
+                                    databaseHelper = DatabaseHelper.getInstance(context);
                                     boolean checkData = databaseHelper.deleteData(model.getId());
                                     if (checkData) {
                                         Toast.makeText(context, "Contact Deleted", Toast.LENGTH_SHORT).show();
@@ -301,7 +301,7 @@ public class ContactRecyclerAdapter extends RecyclerView.Adapter<ContactRecycler
                             .setPositiveButton("Yes", new DialogInterface.OnClickListener() {
                                 @Override
                                 public void onClick(DialogInterface dialog, int which) {
-                                    databaseHelper = new DatabaseHelper(context);
+                                    databaseHelper = DatabaseHelper.getInstance(context);
                                     boolean checkData = databaseHelper.deleteData(model.getId());
                                     if (checkData) {
                                         Toast.makeText(context, "Contact Deleted", Toast.LENGTH_SHORT).show();

@@ -17,8 +17,18 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String NAME_COLUMN = "NAME";
     private static final String MOBILE_COLUMN = "MOBILE";
 
+    private static DatabaseHelper instance;
 
-    DatabaseHelper(Context context)
+    public static synchronized DatabaseHelper getInstance(Context context)
+    {
+        if (instance == null)
+        {
+            instance = new DatabaseHelper(context.getApplicationContext());
+        }
+        return instance;
+    }
+
+    private DatabaseHelper(Context context)
     {
         super(context, DATABASE_NAME,null,DATABASE_VERSION);
     }

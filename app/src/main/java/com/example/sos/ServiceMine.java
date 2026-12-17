@@ -118,7 +118,7 @@ public class ServiceMine extends Service implements SensorEventListener {
     }
 
     private void sendMessages() {
-        db = new DatabaseHelper(ServiceMine.this);
+        db = DatabaseHelper.getInstance(ServiceMine.this);
         ArrayList<ContactModel> list = db.fetchData();
         SharedPreferences sp = getSharedPreferences("message", MODE_PRIVATE);
         String msg = sp.getString("msg", null);

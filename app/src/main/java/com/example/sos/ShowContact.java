@@ -190,7 +190,7 @@ public class ShowContact extends AppCompatActivity implements ContactRecyclerAda
         setSupportActionBar(appBar);
         contactRecyclerView = findViewById(R.id.contactRecylerView);
         contactRecyclerView.setLayoutManager(new LinearLayoutManager(this));
-        helper = new DatabaseHelper(this);
+        helper = DatabaseHelper.getInstance(this);
         modelArrayList = helper.fetchData();
 
         // Pass the delete listener to the adapter

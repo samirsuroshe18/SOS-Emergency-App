@@ -51,7 +51,7 @@ public class RegisterNumberActivity extends AppCompatActivity {
         contactName = findViewById(R.id.contactName);
         btnAddContact = findViewById(R.id.btnAddContact);
         btnContactBook = findViewById(R.id.btnContactBook);
-        databaseHelper = new DatabaseHelper(this);
+        databaseHelper = DatabaseHelper.getInstance(this);
 
        btnAddContact.setOnClickListener(new View.OnClickListener() {
            @Override
